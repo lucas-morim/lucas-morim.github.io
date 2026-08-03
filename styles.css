@@ -857,6 +857,11 @@ strong { color: var(--text); font-weight: 600; }
   object-fit: cover;
 }
 
+.proj__video--bench video {
+  object-position: center 58%;
+  transform: scale(1.04);
+}
+
 .proj--mobile {
   grid-template-columns: 0.6fr 1fr;
 }
