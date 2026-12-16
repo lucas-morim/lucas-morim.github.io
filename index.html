@@ -119,20 +119,22 @@
       <div class="about__grid">
         <div class="about__text reveal">
           <p>
-            I'm a <strong>Multimedia Engineering student</strong> at ISLA Gaia, Porto, with hands-on professional
+            I'm a <strong>software engineer</strong> based in Porto, with hands-on professional
             experience shipping production software at real scale. From developing large-scale financial applications at
             <strong>BTG Pactual</strong> in São Paulo to engineering enterprise internal tools at <strong>Capgemini
               Engineering</strong> in Portugal — I write code that people depend on.
           </p>
           <p>
-            My focus is <strong>.NET and C#</strong> on the backend — building clean, well-tested APIs with Entity
-            Framework and SQL Server. On the frontend, I pair that with <strong>Angular</strong>. I've worked with other
-            stacks along the way (Node.js, Laravel, Python), but .NET is where I'm doubling down.
+            My backend is <strong>.NET and C#</strong> — clean, well-tested APIs with Entity Framework and SQL
+            Server — paired with <strong>Angular</strong> on the frontend. I've worked across other stacks along the
+            way (Node.js, Laravel, Python), and I'm now extending that foundation into <strong>data
+              engineering</strong>: dimensional modelling, PySpark, and pipelines on AWS defined entirely as
+            infrastructure as code. Same engineering discipline, applied to data.
           </p>
           <p>
             I've also taught on the other side of the desk — as a <strong>Lecturer at ISTEC</strong>, covering
-            Algorithms and Data Structures in C#. Teaching fundamentals sharpened how I think about software, not just
-            how to use frameworks.
+            <strong>Algorithms and Data Structures</strong> in C#. Teaching fundamentals sharpened how I think about
+            software, not just how to use frameworks.
           </p>
           <div class="about__stats">
             <div class="about__stat">
@@ -160,19 +162,19 @@
             <pre class="about__code"><code><span class="t-brace">{</span>
   <span class="t-key">"name"</span><span class="t-punc">:</span> <span class="t-str">"Lucas Morim"</span><span class="t-punc">,</span>
   <span class="t-key">"location"</span><span class="t-punc">:</span> <span class="t-str">"Porto, Portugal"</span><span class="t-punc">,</span>
-  <span class="t-key">"role"</span><span class="t-punc">:</span> <span class="t-str">"Full-Stack Engineer"</span><span class="t-punc">,</span>
-  <span class="t-key">"education"</span><span class="t-punc">:</span> <span class="t-str">"Multimedia Engineering"</span><span class="t-punc">,</span>
+  <span class="t-key">"role"</span><span class="t-punc">:</span> <span class="t-str">"Software Engineer"</span><span class="t-punc">,</span>
+  <span class="t-key">"focus"</span><span class="t-punc">:</span> <span class="t-str">"Backend and Data Engineering"</span><span class="t-punc">,</span>
   <span class="t-key">"available"</span><span class="t-punc">:</span> <span class="t-bool">true</span><span class="t-punc">,</span>
   <span class="t-key">"stack"</span><span class="t-punc">:</span> <span class="t-brace">[</span>
-    <span class="t-str">".NET"</span><span class="t-punc">,</span> <span class="t-str">"Angular"</span><span class="t-punc">,</span>
-    <span class="t-str">"Node.js"</span><span class="t-punc">,</span> <span class="t-str">"Laravel"</span><span class="t-punc">,</span> <span class="t-str">"Python"</span>
+    <span class="t-str">".NET"</span><span class="t-punc">,</span> <span class="t-str">"Angular"</span><span class="t-punc">,</span> <span class="t-str">"Node.js"</span><span class="t-punc">,</span>
+    <span class="t-str">"Python"</span><span class="t-punc">,</span> <span class="t-str">"PySpark"</span><span class="t-punc">,</span> <span class="t-str">"AWS"</span>
   <span class="t-brace">]</span><span class="t-punc">,</span>
   <span class="t-key">"languages"</span><span class="t-punc">:</span> <span class="t-brace">[</span>
     <span class="t-str">"Portuguese"</span><span class="t-punc">,</span>
     <span class="t-str">"English"</span><span class="t-punc">,</span>
     <span class="t-str">"Spanish"</span>
   <span class="t-brace">]</span><span class="t-punc">,</span>
-  <span class="t-key">"passion"</span><span class="t-punc">:</span> <span class="t-str">"Full-stack architecture and APIs"</span>
+  <span class="t-key">"passion"</span><span class="t-punc">:</span> <span class="t-str">"Data pipelines and clean APIs"</span>
 <span class="t-brace">}</span></code></pre>
           </div>
         </div>
@@ -524,13 +526,131 @@
       <!-- Project 3 -->
       <article class="proj reveal">
         <div class="proj__media">
+          <div class="dpl" role="img"
+               aria-label="Pipeline diagram: CSV into S3, a Glue job running PySpark, partitioned Parquet in S3, catalog and Athena — orchestrated by Airflow and defined in AWS CDK.">
+            <svg class="dpl__svg" viewBox="0 0 700 438" xmlns="http://www.w3.org/2000/svg">
+
+              <!-- orchestrator -->
+              <g class="dpl__orch">
+                <rect x="240" y="66" width="220" height="52" rx="12" />
+                <text class="dpl__orch-name" x="350" y="89">Airflow</text>
+                <text class="dpl__orch-sub"  x="350" y="106">daily DAG · 03:00</text>
+              </g>
+
+              <!-- orchestration links -->
+              <path class="dpl__dash" d="M350 118 L350 206" />
+              <path class="dpl__dash dpl__dash--2" d="M460 92 L636 92 L636 206" />
+
+              <!-- flow arrows -->
+              <g class="dpl__flow">
+                <path d="M118 250 L148 250" /><path class="dpl__head" d="M148 245 l8 5 l-8 5 z" />
+                <path d="M261 250 L291 250" /><path class="dpl__head" d="M291 245 l8 5 l-8 5 z" />
+                <path d="M404 250 L434 250" /><path class="dpl__head" d="M434 245 l8 5 l-8 5 z" />
+                <path d="M547 250 L577 250" /><path class="dpl__head" d="M577 245 l8 5 l-8 5 z" />
+              </g>
+
+              <!-- stages -->
+              <g class="dpl__stage" style="--i:0">
+                <rect x="10" y="210" width="108" height="80" rx="12" />
+                <text class="dpl__t1" x="64" y="244">CSV</text>
+                <text class="dpl__t2" x="64" y="266">source</text>
+              </g>
+              <g class="dpl__stage" style="--i:1">
+                <rect x="153" y="210" width="108" height="80" rx="12" />
+                <text class="dpl__t1" x="207" y="244">S3</text>
+                <text class="dpl__t2" x="207" y="266">raw/</text>
+              </g>
+              <g class="dpl__stage" style="--i:2">
+                <rect x="296" y="210" width="108" height="80" rx="12" />
+                <text class="dpl__t1" x="350" y="244">Glue</text>
+                <text class="dpl__t2" x="350" y="266">PySpark</text>
+              </g>
+              <g class="dpl__stage" style="--i:3">
+                <rect x="439" y="210" width="108" height="80" rx="12" />
+                <text class="dpl__t1" x="493" y="244">S3</text>
+                <text class="dpl__t2" x="493" y="266">Parquet</text>
+              </g>
+              <g class="dpl__stage" style="--i:4">
+                <rect x="582" y="210" width="108" height="80" rx="12" />
+                <text class="dpl__t1" x="636" y="244">Athena</text>
+                <text class="dpl__t2" x="636" y="266">catalog · SQL</text>
+              </g>
+
+              <!-- travelling dot -->
+              <circle class="dpl__dot" cx="0" cy="250" r="5" />
+
+              <!-- footer brace -->
+              <path class="dpl__brace" d="M10 338 L10 350 L690 350 L690 338" />
+              <text class="dpl__caption" x="350" y="376">all infrastructure defined in AWS CDK</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="proj__content">
+          <div class="proj__meta">
+            <span class="proj__num">03</span>
+            <span class="proj__badge proj__badge--personal">Personal Project</span>
+          </div>
+          <h3 class="proj__title">Retail Data Pipeline on AWS</h3>
+          <p class="proj__desc">
+            An end-to-end analytics pipeline that turns the daily exports of an online store into a
+            queryable data warehouse — defined entirely as infrastructure as code. Raw CSVs land in S3,
+            a Glue job reshapes them into a star schema with PySpark, and the result is partitioned
+            Parquet that Athena queries directly, with no database server running anywhere.
+          </p>
+          <ul class="proj__highlights">
+            <li>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Entire stack defined in AWS CDK — deploys and tears down with one command
+            </li>
+            <li>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Dimensional model designed from a normalised source: grain, surrogate keys, unknown members
+            </li>
+            <li>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Airflow DAG chaining the ETL and the catalog crawler, with retries and failure isolation
+            </li>
+            <li>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              ETL validated against an independent reference implementation
+            </li>
+          </ul>
+          <div class="proj__tech">
+            <span>AWS CDK</span><span>Python</span><span>PySpark</span><span>AWS Glue</span>
+            <span>Athena</span><span>S3</span><span>Airflow</span><span>Parquet</span>
+          </div>
+          <div class="proj__links">
+            <a href="https://github.com/lucas-morim/loja-pipeline" class="proj__link proj__link--primary"
+               target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
+              </svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="proj proj--reverse reveal">
+        <div class="proj__media">
           <div class="proj__video" data-video="assets/project_videos/Retail_Video.mp4">
             <video src="assets/project_videos/Retail_Video.mp4" loop muted playsinline autoplay></video>
           </div>
         </div>
         <div class="proj__content">
           <div class="proj__meta">
-            <span class="proj__num">03</span>
+            <span class="proj__num">04</span>
             <span class="proj__badge">Academic Project</span>
           </div>
           <h3 class="proj__title">Retail Management System</h3>
@@ -576,8 +696,8 @@
         </div>
       </article>
 
-      <!-- Project 4 -->
-      <article class="proj proj--reverse reveal">
+      <!-- Project 5 -->
+      <article class="proj reveal">
         <div class="proj__media">
           <div class="proj__video" data-video="assets/project_videos/Islanders_Video.mp4">
             <video src="assets/project_videos/Islanders_Video.mp4" loop muted playsinline autoplay></video>
@@ -585,7 +705,7 @@
         </div>
         <div class="proj__content">
           <div class="proj__meta">
-            <span class="proj__num">04</span>
+            <span class="proj__num">05</span>
             <span class="proj__badge">Academic Project</span>
           </div>
           <h3 class="proj__title">Islanders — Course Platform</h3>
@@ -631,8 +751,8 @@
         </div>
       </article>
 
-      <!-- Project 5 -->
-      <article class="proj reveal">
+      <!-- Project 6 -->
+      <article class="proj proj--reverse reveal">
         <div class="proj__media">
           <div class="proj__video" data-video="assets/project_videos/Y2HL_Video.mp4">
             <video src="assets/project_videos/Y2HL_Video.mp4" loop muted playsinline autoplay></video>
@@ -640,7 +760,7 @@
         </div>
         <div class="proj__content">
           <div class="proj__meta">
-            <span class="proj__num">05</span>
+            <span class="proj__num">06</span>
             <span class="proj__badge proj__badge--pro">Professional Project</span>
           </div>
           <h3 class="proj__title">Y2HL — Young2 Health Literacy</h3>
@@ -687,8 +807,8 @@
         </div>
       </article>
 
-      <!-- Project 6 -->
-      <article class="proj proj--reverse proj--mobile reveal">
+      <!-- Project 7 -->
+      <article class="proj proj--mobile reveal">
         <div class="proj__media">
           <div class="proj__video proj__video--portrait" data-video="assets/project_videos/IPv4_Video.mp4">
             <video src="assets/project_videos/IPv4_Video.mp4" loop muted playsinline autoplay></video>
@@ -696,7 +816,7 @@
         </div>
         <div class="proj__content">
           <div class="proj__meta">
-            <span class="proj__num">06</span>
+            <span class="proj__num">07</span>
             <span class="proj__badge">Academic Project</span>
           </div>
           <h3 class="proj__title">IPv4 Quiz Game</h3>
